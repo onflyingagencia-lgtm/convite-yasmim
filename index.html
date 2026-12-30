@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>15 anos da Yasmim</title>
+<meta name="claude:search" content="Convite virtual de uma festa de 15 anos, feito para celular. A pessoa toca para abrir duas portas rosa com estampa de flores e vê data, local, contagem regressiva e botões para confirmar presença, ver o mapa e salvar na agenda.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#C9949A">
+<meta name="description" content="Toque para abrir o seu convite.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="15 anos da Yasmim">
+<meta property="og:description" content="Toque para abrir o seu convite.">
+<meta property="og:image" content="https://onflyingagencia-lgtm.github.io/convite-yasmim/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icone.png">
+<link rel="preload" as="image" href="estampa.jpg">
+<style>
+@font-face{font-family:Imperial;src:url(imperial.woff2) format("woff2");font-display:block}
+@font-face{font-family:Hanken;font-weight:300;src:url(hanken-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:400;src:url(hanken-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:600;src:url(hanken-600.woff2) format("woff2");font-display:swap}
+:root{--papel:#EEEDE9;--peonia:#C9949A;--framboesa:#A8455D;--vinho:#6E2A3B}
+*{box-sizing:border-box;margin:0}
+body{color-scheme:light;background:var(--peonia) url(estampa.jpg) center top/520px;color:var(--vinho);font:400 17px/1.45 Hanken,Arial,sans-serif;text-align:center;-webkit-text-size-adjust:100%}
+body.fechado{overflow:hidden}
+a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+
+/* capa */
+#capa{position:fixed;inset:0;z-index:5;border:0;padding:0;background:none;cursor:pointer;width:100%;color:var(--papel);overflow:hidden}
+.porta{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:var(--peonia);transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.porta::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(estampa.jpg) center/cover}
+.porta.e{left:0;box-shadow:1px 0 0 #b9808799}.porta.e::before{left:0}
+.porta.d{right:0}.porta.d::before{right:0}
+.selo{position:absolute;left:50%;top:50%;width:min(76vw,330px,56svh);transform:translate(-50%,-50%);background:var(--peonia);border-radius:50%/46%;box-shadow:0 0 26px 40px var(--peonia);transition:opacity .5s}
+.selo img{display:block;width:100%;height:auto}
+.toque{display:inline-block;margin-top:22px;padding:13px 28px;border-radius:99px;background:var(--papel);color:var(--vinho);font-weight:600;animation:pulso 2.2s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.045)}}
+.aberto .selo{opacity:0}
+.aberto .porta.e{transform:translateX(-101%)}.aberto .porta.d{transform:translateX(101%)}
+.aberto #capa{pointer-events:none}
+
+/* convite */
+main{position:relative;max-width:460px;margin:0 auto;background:var(--papel);overflow:hidden;box-shadow:0 0 40px #6e2a3b33}
+.flor{display:block;width:100%;height:auto}
+.flor.topo{position:absolute;left:0;top:0}
+.miolo{position:relative;padding:64px 26px 0;display:flex;flex-direction:column;align-items:center;gap:34px}
+.logo{width:min(54%,236px);height:auto}
+.frase{font-weight:300;font-size:18px;max-width:240px}
+.data{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:100%;max-width:336px}
+.data span{border:solid var(--peonia);border-width:1px 0;padding:9px 0;font-size:19px}
+.data b{display:block;font-weight:400;font-size:82px;line-height:.8;letter-spacing:-.02em;color:var(--framboesa)}
+.data i{display:block;font-style:normal;font-weight:600;font-size:19px;margin-top:12px}
+.conta{display:flex;justify-content:center;gap:26px;list-style:none;padding:0}
+.conta strong{display:block;font-weight:400;font-size:32px;line-height:1.1;color:var(--framboesa);font-variant-numeric:tabular-nums}
+.conta li{font-size:14px;min-width:58px}
+.botao{display:flex;align-items:center;justify-content:center;width:100%;max-width:336px;min-height:54px;padding:12px 18px;border-radius:99px;text-decoration:none;font-weight:600;border:1.5px solid var(--framboesa);color:var(--framboesa);transition:transform .15s}
+.botao:active{transform:scale(.98)}
+.botao.cheio{background:var(--framboesa);color:#fff;font-size:19px;min-height:62px}
+.grupo{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+h2{font:400 44px/1 Imperial,cursive;color:var(--framboesa)}
+.grupo b{font-weight:600;font-size:20px}
+.leve{font-weight:300}
+.fim{margin-top:18px}
+
+/* entrada suave depois de abrir */
+.miolo>*{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
+.aberto .miolo>*{opacity:1;transform:none;transition-delay:calc(.75s + var(--i)*.13s)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:340px){.data b{font-size:68px}.data{gap:10px}.conta{gap:12px}}
+</style>
+<noscript><style>#capa{display:none}.miolo>*{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="fechado">
+
+<button id="capa" type="button" aria-label="Abrir o convite dos 15 anos da Yasmim">
+  <span class="porta e"></span><span class="porta d"></span>
+  <span class="selo"><img src="logo-capa.webp" alt=""><span class="toque">Abrir convite</span></span>
+</button>
+
+<main id="convite" tabindex="-1">
+  <img class="flor topo" src="flores-topo.jpg" alt="" width="1000" height="992">
+  <div class="miolo">
+    <h1 style="--i:0;width:100%"><img class="logo" src="logo.webp" alt="Yasmim, XV anos"></h1>
+    <p class="frase" style="--i:1">Convido você para celebrar esta noite comigo</p>
+
+    <div class="data" style="--i:2">
+      <span>sábado</span>
+      <div><b>23</b><i>janeiro</i></div>
+      <span>às 19h</span>
+    </div>
+
+    <ul class="conta" id="conta" style="--i:3" aria-label="Contagem regressiva">
+      <li><strong id="d">0</strong><span id="dl">dias</span></li>
+      <li><strong id="h">0</strong><span id="hl">horas</span></li>
+      <li><strong id="m">0</strong><span id="ml">minutos</span></li>
+    </ul>
+
+    <div class="grupo" style="--i:4">
+      <a class="botao cheio" id="confirmar" href="https://wa.me/5511973280910?text=Oi!%20Quero%20confirmar%20minha%20presen%C3%A7a%20nos%2015%20anos%20da%20Yasmim.%20Meu%20nome%20completo%20%C3%A9%3A%20">Confirmar presença</a>
+      <p>Confirme até 09/01</p>
+    </div>
+
+    <div class="grupo" style="--i:5">
+      <h2>Onde vai ser</h2>
+      <p><b>Buffet Diniz</b><br><span class="leve">Rua Nigéria, 60, Jardim Bonfiglioli<br>Jundiaí, SP</span></p>
+      <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Buffet%20Diniz%2C%20Rua%20Nig%C3%A9ria%2C%2060%2C%20Jardim%20Bonfiglioli%2C%20Jundia%C3%AD%20SP">Como chegar</a>
+      <a class="botao" id="agenda" href="festa.ics">Salvar na agenda</a>
+    </div>
+
+    <div class="grupo" style="--i:6;gap:6px">
+      <h2>Traje: esporte fino</h2>
+      <p class="leve">o rosa é reservado à debutante</p>
+    </div>
+  </div>
+  <img class="flor fim" src="flores-base.jpg" alt="" width="1000" height="604" loading="lazy">
+</main>
+
+<script>
+{
+  // Site de confirmação: cada família tem um código, enviado no link do convite (?c=CODIGO)
+  const SITE = 'https://orzari-sistema.stayai.space/festa/';
+  const codigo = new URLSearchParams(location.search).get('c') || '';
+  if (/^[a-f0-9]{32}$/i.test(codigo)) document.getElementById('confirmar').href = SITE + codigo;
+
+  // Android abre o Google Agenda; iPhone e computador usam o arquivo festa.ics
+  if (/Android/i.test(navigator.userAgent)) {
+    const p = new URLSearchParams({action: 'TEMPLATE', text: '15 anos da Yasmim', dates: '20270123T220000Z/20270124T030000Z',
+      location: 'Buffet Diniz, Rua Nigéria, 60, Jardim Bonfiglioli, Jundiaí, SP', details: 'Traje: esporte fino. O rosa é reservado à debutante.'});
+    document.getElementById('agenda').href = 'https://calendar.google.com/calendar/render?' + p;
+  }
+
+  const capa = document.getElementById('capa');
+  capa.addEventListener('click', () => {
+    document.body.classList.add('aberto');
+    document.body.classList.remove('fechado');
+    document.getElementById('convite').focus({preventScroll: true});
+    setTimeout(() => capa.remove(), 1700);
+  }, {once: true});
+
+  const festa = new Date('2027-01-23T19:00:00-03:00');
+  const poe = (id, n, um, varios) => {
+    document.getElementById(id).textContent = n;
+    document.getElementById(id + 'l').textContent = n === 1 ? um : varios;
+  };
+  const conta = () => {
+    const min = Math.floor((festa - Date.now()) / 60000);
+    if (min < 0) { document.getElementById('conta').hidden = true; document.getElementById('conta').style.display = 'none'; return; }
+    poe('d', Math.floor(min / 1440), 'dia', 'dias');
+    poe('h', Math.floor(min / 60) % 24, 'hora', 'horas');
+    poe('m', min % 60, 'minuto', 'minutos');
+  };
+  conta();
+  setInterval(conta, 15000);
+}
+</script>
+</body>
+</html>
